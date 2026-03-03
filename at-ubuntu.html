@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>At Ubuntu — Baffle Creek, QLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/gallery+VIC-2.jpg">
+<style>
+  :root {
+    --clay:    #C4A882;
+    --earth:   #8B6E4E;
+    --bark:    #3D2B1A;
+    --sage:    #7A8C6E;
+    --moss:    #4A5C3E;
+    --cream:   #F5EFE4;
+    --linen:   #EDE4D3;
+    --warm-white: #FAF7F2;
+    --charcoal:#2A2118;
+    --gold:    #B8933A;
+    --rust:    #A0522D;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  a:focus-visible, button:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 8px;
+    background: var(--gold);
+    color: var(--bark);
+    padding: 0.6rem 1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    z-index: 110;
+  }
+  .skip-link:focus-visible { left: 12px; }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3.5rem;
+    transition: background 0.4s, box-shadow 0.4s, color 0.4s;
+  }
+
+  /* ── Default: over hero (dark bg) — cream text, no bar ── */
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    transition: color 0.3s;
+  }
+  .nav-logo span {
+    font-size: 0.6rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-top: 2px;
+    transition: color 0.3s;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0; width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── Scrolled over LIGHT section — linen bar, near-black text ── */
+  nav.scrolled {
+    background: rgba(237,228,211,0.98);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(61,43,26,0.15);
+  }
+  nav.scrolled .nav-logo { color: #1a1208; }
+  nav.scrolled .nav-logo span { color: var(--earth); }
+  nav.scrolled .nav-links a { color: #1a1208; font-weight: 500; }
+  nav.scrolled .nav-links a:hover { color: var(--earth); }
+
+  /* ── Scrolled over DARK section — bark bar, cream text ── */
+  nav.scrolled.on-dark {
+    background: rgba(61,43,26,0.9);
+    box-shadow: none;
+  }
+  nav.scrolled.on-dark .nav-logo { color: var(--cream); }
+  nav.scrolled.on-dark .nav-logo span { color: var(--clay); }
+  nav.scrolled.on-dark .nav-links a { color: rgba(245,239,228,0.85); font-weight: 300; }
+  nav.scrolled.on-dark .nav-links a:hover { color: var(--clay); }
+
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--bark);
+  }
+  .hero-right {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: sepia(20%) saturate(80%) brightness(0.42);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(61,43,26,0.15) 0%, rgba(61,43,26,0.7) 65%, rgba(61,43,26,0.95) 100%),
+      radial-gradient(ellipse at 80% 20%, rgba(184,147,58,0.08) 0%, transparent 55%);
+    z-index: 1;
+  }
+
+  /* ── SENTENCE ROW ── */
+  .hero-sentence {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.2rem, 3vw, 3.5rem);
+    padding: 0 5rem 2.5rem 5rem;
+  }
+
+  /* ── VERTICAL SLOT ── */
+  .hero-slot-wrap {
+    overflow: hidden;
+    height: clamp(4.5rem, 8.5vw, 8.5rem);
+    /* fade only the very edges — start late so descenders aren't clipped */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%);
+    /* extra bottom padding so descenders have room before the fade starts */
+    padding-bottom: 0.2em;
+    box-sizing: content-box;
+  }
+  .hero-slot {
+    display: flex;
+    flex-direction: column;
+    animation: slotScroll 21s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .hero-slot-wrap:hover .hero-slot {
+    animation-play-state: paused;
+  }
+  @keyframes slotScroll {
+    0%       { transform: translateY(0);        }
+    13%      { transform: translateY(0);        }
+    16.666%  { transform: translateY(-16.666%); }
+    29%      { transform: translateY(-16.666%); }
+    33.333%  { transform: translateY(-33.333%); }
+    46%      { transform: translateY(-33.333%); }
+    50%      { transform: translateY(-50%);     }
+    63%      { transform: translateY(-50%);     }
+    66.666%  { transform: translateY(-66.666%); }
+    79%      { transform: translateY(-66.666%); }
+    83.333%  { transform: translateY(-83.333%); }
+    96%      { transform: translateY(-83.333%); }
+    100%     { transform: translateY(-100%);    }
+  }
+  .hs-item {
+    display: block;
+    height: clamp(4.5rem, 8.5vw, 8.5rem);
+    line-height: clamp(4.5rem, 8.5vw, 8.5rem);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 7.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--clay);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.25s;
+    /* extra room so descenders (y, p, g) aren't clipped */
+    padding-bottom: 0.15em;
+  }
+  .hs-item:hover {
+    color: var(--cream);
+  }
+
+  /* ── "at" connector ── */
+  .hero-at {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 5rem);
+    font-weight: 300;
+    color: rgba(245,239,228,0.45);
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  /* ── STATIONARY BRAND (right) ── */
+  .hero-brand-block {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 7.5rem);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .hero-brand-sub {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.35);
+    margin-top: 0.6rem;
+  }
+
+  /* ── BOTTOM BAR ── */
+  .hero-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 1.5rem 5rem 2.5rem 5rem;
+    border-top: 1px solid rgba(245,239,228,0.1);
+    margin: 0 5rem;
+  }
+  .hero-ubuntu-meaning {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: rgba(245,239,228,0.38);
+    text-transform: uppercase;
+  }
+  .hero-ubuntu-meaning strong {
+    display: block;
+    font-weight: 300;
+    color: var(--clay);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+    text-transform: none;
+  }
+  .hero-scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.3);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--clay));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; }
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--earth);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--clay);
+    opacity: 0.4;
+    max-width: 60px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--bark);
+  }
+  h2 em { font-style: italic; color: var(--earth); }
+  p.lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--charcoal);
+  }
+  p.body {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: rgba(42,33,24,0.75);
+    font-weight: 300;
+  }
+
+  /* ── PHILOSOPHY (now unused, cleaned up) ── */
+
+  /* ── BITES & BREW ── */
+  .cafe-section {
+    background: var(--bark);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 55% 45%;
+    min-height: 80vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .cafe-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 10% 90%, rgba(184,147,58,0.12) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .cafe-content {
+    padding: 7rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .cafe-content .section-label { color: var(--clay); }
+  .cafe-content .section-label::after { background: var(--clay); }
+  .cafe-content h2 { color: var(--cream); margin-bottom: 1.5rem; }
+  .cafe-content h2 em { color: var(--clay); }
+  .cafe-content .lead { color: rgba(245,239,228,0.85); margin-bottom: 1rem; }
+  .cafe-content .body { color: rgba(245,239,228,0.6); }
+  .cafe-pillars {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .cafe-pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .cafe-pillar-icon { font-size: 1.4rem; }
+  .cafe-pillar-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .cafe-pillar-text {
+    font-size: 0.8rem;
+    color: rgba(245,239,228,0.55);
+    font-weight: 300;
+  }
+  .cafe-images {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--bark);
+  }
+  .cafe-images--single {
+    grid-template-rows: 1fr;
+  }
+  .cafe-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(20%) saturate(80%);
+    display: block;
+  }
+
+  /* ── ART GALLERY ── */
+  .gallery-section {
+    padding: 7rem 3.5rem;
+    background: var(--linen);
+  }
+  .gallery-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    margin-bottom: 4rem;
+    align-items: stretch;
+  }
+  .gallery-intro .section-label { margin-bottom: 2rem; }
+  .gallery-hero {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f6f1e8;
+    box-shadow: 0 18px 36px rgba(0,0,0,0.08);
+    position: relative;
+    height: clamp(360px, 52vw, 520px);
+    min-height: 360px;
+  }
+  .gallery-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(6%) saturate(96%);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .gallery-hero img.fading {
+    opacity: 0.15;
+    transform: scale(1.01);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 8px;
+  }
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(8%) saturate(90%);
+    transition: transform 0.6s ease, filter 0.4s ease;
+    display: block;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.06);
+    filter: sepia(0%) saturate(105%);
+  }
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(61,43,26,0);
+    transition: background 0.4s;
+  }
+  .gallery-item:hover::after { background: rgba(61,43,26,0.15); }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(4) { grid-row: span 2; }
+  .gallery-cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-intro {
+      grid-template-columns: 1fr;
+    }
+    .gallery-hero {
+      height: clamp(280px, 70vw, 360px);
+      min-height: 280px;
+    }
+  }
+
+  /* ── WORKSHOPS ── */
+  .workshops {
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .workshop-image {
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+    height: 100%;
+    align-self: stretch;
+  }
+  .workshop-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: sepia(12%) saturate(85%);
+    display: block;
+    transition: opacity 0.5s ease, transform 0.6s ease;
+  }
+  .workshop-image img.fading {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  .workshop-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 75%, var(--warm-white) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .workshop-content {
+    padding: 7rem 5rem 7rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .workshop-content h2 { margin-bottom: 1.5rem; }
+  .workshop-list {
+    list-style: none;
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 2rem;
+  }
+  .workshop-list li {
+    font-size: 0.82rem;
+    color: rgba(42,33,24,0.7);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 300;
+  }
+  .workshop-list li::before {
+    content: '—';
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+  .workshop-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 1.8rem 0;
+  }
+  @media (max-width: 1024px) {
+    .workshop-cards { grid-template-columns: 1fr; }
+  }
+
+  .workshop-highlight {
+    background: var(--linen);
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 1.8rem;
+    margin: 2rem 0;
+  }
+  .workshop-highlight h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--bark);
+    margin-bottom: 0.5rem;
+  }
+  .workshop-highlight p { font-size: 0.85rem; line-height: 1.7; color: rgba(42,33,24,0.7); }
+
+  /* ── MARK / PHYSICAL THERAPY ── */
+  .therapy {
+    background: var(--sage);
+    display: grid;
+    grid-template-columns: 40% 60%;
+    overflow: hidden;
+  }
+  .therapy-portrait {
+    position: relative;
+    overflow: hidden;
+  }
+  .therapy-portrait img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: top center;
+    filter: sepia(15%) saturate(80%);
+    display: block;
+  }
+  .therapy-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 70%, var(--sage) 100%);
+  }
+  .therapy-content {
+    padding: 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--cream);
+  }
+  .therapy-content .section-label { color: rgba(245,239,228,0.6); }
+  .therapy-content .section-label::after { background: rgba(245,239,228,0.3); }
+  .therapy-content h2 { color: var(--cream); margin-bottom: 0.5rem; }
+  .therapy-content h2 em { color: rgba(245,239,228,0.65); }
+  .therapy-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.5);
+    margin-bottom: 1.5rem;
+  }
+  .therapy-content .body { color: rgba(245,239,228,0.75); max-width: 52ch; }
+  .therapy-booking {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(245,239,228,0.2);
+  }
+  .therapy-booking-detail {
+    font-size: 0.8rem;
+    color: rgba(245,239,228,0.6);
+  }
+  .therapy-booking-detail strong {
+    display: block;
+    font-weight: 400;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+
+  /* ── FARMSTORE ── */
+  .farmstore {
+    background: var(--moss);
+    position: relative;
+    overflow: hidden;
+  }
+  .farmstore::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(184,147,58,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .farmstore-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 60vh;
+  }
+  .farmstore-text {
+    padding: 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .farmstore-text h2 { color: var(--cream); margin-bottom: 1rem; }
+  .farmstore-text h2 em { color: var(--clay); }
+  .farmstore-text .lead { color: rgba(245,239,228,0.8); margin-bottom: 2rem; }
+  .farmstore-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .farmstore-tags span {
+    font-size: 0.72rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: rgba(245,239,228,0.6);
+    background: rgba(245,239,228,0.08);
+    border: 1px solid rgba(245,239,228,0.15);
+    padding: 0.4rem 0.9rem;
+  }
+  .farmstore-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+  .farmstore-photo { overflow: hidden; }
+  .farmstore-photo--tall { grid-row: span 2; }
+  .farmstore-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(8%) saturate(90%);
+    transition: transform 0.6s ease;
+  }
+  .farmstore-photo:hover img { transform: scale(1.04); }
+  @media (max-width: 1024px) {
+    .farmstore-inner { grid-template-columns: 1fr; }
+    .farmstore-text { padding: 4rem 3rem; }
+    .farmstore-photos { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; }
+    .farmstore-photo--tall { grid-row: span 1; }
+  }
+
+  /* ── ABOUT / STORY ── */
+  .story {
+    padding: 7rem 5rem;
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: 6rem;
+    align-items: center;
+    background: var(--cream);
+  }
+  .story-text h2 { margin-bottom: 1.5rem; }
+  .story-text p + p { margin-top: 1rem; }
+  .story-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .story-images img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    filter: sepia(10%) saturate(85%);
+    display: block;
+  }
+  .story-images img:nth-child(2) { margin-top: 2rem; }
+
+  /* ── NEWSLETTER STRIP ── */
+  .newsletter-strip {
+    background: var(--bark);
+    border-top: 1px solid rgba(184,147,58,0.2);
+    padding: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 100% 50%, rgba(184,147,58,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .newsletter-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    position: relative;
+  }
+  .newsletter-text { flex: 1; }
+  .newsletter-text .section-label { color: var(--clay); }
+  .newsletter-text .section-label::after { background: var(--clay); }
+  .newsletter-action {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  @media (max-width: 1024px) {
+    .newsletter-strip { padding: 4rem 3rem; }
+    .newsletter-inner { flex-direction: column; gap: 2rem; text-align: center; }
+    .newsletter-text .section-label { justify-content: center; }
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--charcoal);
+    padding: 6rem 5rem 4rem;
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4rem;
+  }
+  .contact-brand .nav-logo {
+    font-size: 1.8rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .contact-brand .nav-logo span { color: var(--clay); }
+  .contact-brand p {
+    font-size: 0.8rem;
+    color: rgba(245,239,228,0.5);
+    line-height: 1.7;
+    max-width: 28ch;
+  }
+  .contact h4 {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 1.2rem;
+  }
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .contact-list li {
+    font-size: 0.82rem;
+    color: rgba(245,239,228,0.6);
+    font-weight: 300;
+  }
+  .contact-list a {
+    color: rgba(245,239,228,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-list a:hover { color: var(--clay); }
+  .contact-hours-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: rgba(245,239,228,0.6);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(245,239,228,0.08);
+  }
+  .contact-hours-item span:last-child { color: rgba(245,239,228,0.4); }
+  .footer-bar {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(245,239,228,0.08);
+    padding: 1.5rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: rgba(245,239,228,0.3);
+  }
+  .social-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .social-links a {
+    color: rgba(245,239,228,0.3);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .social-links a:hover { color: var(--clay); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-101%);
+    transition: transform 0.3s ease;
+  }
+  .btn:hover::before { transform: translateX(0); }
+  .btn span { position: relative; z-index: 1; }
+  .btn-dark {
+    border-color: var(--bark);
+    color: var(--bark);
+  }
+  .btn-dark::before { background: var(--bark); }
+  .btn-dark:hover { color: var(--cream); }
+  .btn-light {
+    border-color: rgba(245,239,228,0.6);
+    color: var(--cream);
+  }
+  .btn-light::before { background: rgba(245,239,228,0.15); }
+  .btn-gold {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .btn-gold::before { background: var(--gold); }
+  .btn-gold:hover { color: var(--bark); }
+
+  /* ── CAFE MENU CARDS ── */
+  .cafe-menu-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .cafe-menu-card {
+    background: rgba(245,239,228,0.06);
+    border: 1px solid rgba(245,239,228,0.12);
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition: background 0.3s;
+  }
+  .cafe-menu-card:hover { background: rgba(245,239,228,0.1); }
+  .menu-meal-type {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .menu-item-desc {
+    font-size: 0.75rem;
+    color: rgba(245,239,228,0.5);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+  @media (max-width: 1024px) {
+    .cafe-menu-cards { grid-template-columns: 1fr; }
+  }
+
+  /* ── DIVIDERS ── */
+  .divider-ornament {
+    text-align: center;
+    padding: 3rem 0 0;
+    color: var(--clay);
+    font-size: 1.2rem;
+    opacity: 0.4;
+    letter-spacing: 0.5em;
+  }
+
+  /* ── SPACERS ── */
+  .spacer-xs { height: 0.5rem; }
+  .spacer-sm { height: 0.8rem; }
+  .spacer-md { height: 1.2rem; }
+  .spacer-lg { height: 1.5rem; }
+  .spacer-xl { height: 2rem; }
+
+  /* ── REDUCED MOTION ── */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+
+  /* ── DECORATIVE ELEMENTS ── */
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    font-weight: 300;
+    color: rgba(184,147,58,0.08);
+    position: absolute;
+    right: 4rem;
+    top: 3rem;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── MOBILE HAMBURGER (basic) ── */
+  .nav-toggle { display: none; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; }
+    .hero-sentence { padding: 0 2rem 2rem 2rem; flex-wrap: wrap; }
+    .hero-bottom { padding: 1.2rem 2rem 2rem 2rem; margin: 0 2rem; }
+    .hs-item { font-size: clamp(2.2rem, 9vw, 4rem); }
+    .hs-item, .hero-slot-wrap { height: clamp(3rem, 11vw, 5rem); line-height: clamp(3rem, 11vw, 5rem); }
+    .hero-brand-name { font-size: clamp(2.2rem, 9vw, 4rem); }
+    .hero-at { font-size: clamp(1.5rem, 7vw, 3rem); }
+    .workshops { grid-template-columns: 1fr; }
+    .workshop-image { min-height: 300px; }
+    .cafe-section { grid-template-columns: 1fr; }
+    .cafe-images { grid-template-rows: 220px; grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 1; }
+    .gallery-item:nth-child(4) { grid-row: span 1; }
+    .therapy { grid-template-columns: 1fr; }
+    .therapy-portrait { min-height: 280px; }
+    .story { grid-template-columns: 1fr; padding: 5rem 3rem; gap: 3rem; }
+    .contact { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 3rem; }
+    .footer-bar { flex-direction: column; gap: 1rem; padding: 1.5rem 2rem; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: rgba(237,228,211,0.98);
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid rgba(61,43,26,0.1);
+    }
+    nav.on-dark .nav-links { background: rgba(61,43,26,0.95); }
+    nav.nav-open .nav-links { display: flex; }
+    .nav-toggle { display: block; cursor: pointer; font-size: 1.2rem; color: var(--bark); background: none; border: none; }
+    .gallery-intro { grid-template-columns: 1fr; gap: 1rem; }
+    .workshop-content { padding: 4rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<nav id="main-nav" class="nav--hero">
+  <a href="#" class="nav-logo">
+    At Ubuntu
+    <span>Baffle Creek · QLD</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#cafe">Bites & Brew</a></li>
+    <li><a href="#gallery">Art Gallery</a></li>
+    <li><a href="#workshops">Workshops</a></li>
+    <li><a href="#farmstore">Farmstore</a></li>
+    <li><a href="#therapy">Physical Therapy</a></li>
+    <li><a href="https://atubuntu.substack.com" target="_blank" rel="noopener">Newsletter</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-right">
+    <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/gallery+VIC-2.jpg" alt="At Ubuntu space" loading="eager" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/gallery+VIC-2.jpg 1600w" sizes="100vw">
+  </div>
+
+  <!-- HERO OVERLAY: scrolling sentence + stationary brand -->
+  <div class="hero-sentence">
+
+    <!-- LEFT: vertical slot carousel -->
+    <div class="hero-slot-wrap">
+      <div class="hero-slot" aria-label="cafe, art gallery, workshops, farmstore, physical therapy">
+        <a href="#cafe"      class="hs-item">Bites &amp; Brew</a>
+        <a href="#gallery"   class="hs-item">Art Gallery</a>
+        <a href="#workshops" class="hs-item">Workshops</a>
+        <a href="#farmstore" class="hs-item">Farmstore</a>
+        <a href="#therapy"   class="hs-item">Physical Therapy</a>
+        <!-- duplicate first item for seamless loop -->
+        <a href="#cafe"      class="hs-item">Bites &amp; Brew</a>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <span class="hero-at">at</span>
+
+    <!-- RIGHT: stationary brand -->
+    <div class="hero-brand-block">
+      <h1 class="hero-brand-name">Ubuntu</h1>
+      <span class="hero-brand-sub">Nourishing mind, body &amp; spirit</span>
+    </div>
+
+  </div>
+
+  <!-- bottom tagline -->
+  <div class="hero-bottom">
+    <div class="hero-ubuntu-meaning">
+      <strong>"I am, because we are"</strong>
+      Bantu Zulu · Creativity &amp; Community Building
+    </div>
+    <div class="hero-scroll-cue">
+      <span>Explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BITES & BREW -->
+<section class="cafe-section" id="cafe">
+  <div class="cafe-content">
+    <div class="section-label">Artisan Eats & Coffee</div>
+    <h2>Bites & Brew<br><em>@ Ubuntu</em></h2>
+    <p class="lead">Bites &amp; Brew — Artisan Eats &amp; Coffee. A purpose built Coffee &amp; Food Trailer, permanently at Ubuntu!</p>
+    <div class="spacer-sm"></div>
+    <p class="body">This little food and coffee trailer was born from a deep respect for good food, honest ingredients, and the people who grow and make them. We believe in simple food done well, not rushed, not mass produced, but cooked with care, skill, and a touch of creative flair.</p>
+    <div class="spacer-sm"></div>
+    <p class="body">Homemade sourdough sits at the heart of what we do, alongside local beef, quality butchered meats, and fresh produce sourced as close to home as possible. Our food is small batch and seasonal, shaped by what's available and what tastes good, made to be shared and enjoyed. It's about flavour, warmth, and nourishment — the kind that feeds more than just the belly.</p>
+    <div class="cafe-pillars">
+      <div class="cafe-pillar">
+        <span class="cafe-pillar-icon">🍞</span>
+        <span class="cafe-pillar-label">Sourdough</span>
+        <span class="cafe-pillar-text">Made fresh, in house</span>
+      </div>
+      <div class="cafe-pillar">
+        <span class="cafe-pillar-icon">🍪</span>
+        <span class="cafe-pillar-label">Artisan Bakes</span>
+        <span class="cafe-pillar-text">Cookies, cakes & sweets</span>
+      </div>
+      <div class="cafe-pillar">
+        <span class="cafe-pillar-icon">☕</span>
+        <span class="cafe-pillar-label">Small Batch Coffee</span>
+        <span class="cafe-pillar-text">Local roast, brewed with love</span>
+      </div>
+    </div>
+
+    <!-- MENU TASTER -->
+    <div class="spacer-xl"></div>
+    <p style="font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--clay);margin-bottom:1.2rem">On the menu · changes seasonally</p>
+    <div class="cafe-menu-cards">
+      <div class="cafe-menu-card">
+        <span class="menu-meal-type">Breakfast</span>
+        <span class="menu-item-name">Ubuntu Big Breakfast</span>
+        <span class="menu-item-desc">Beef sausage, smoky bacon, two fried eggs, homemade smoky beans, pan fried mushrooms, chunky hash browns, sourdough toast & tomato relish</span>
+      </div>
+      <div class="cafe-menu-card">
+        <span class="menu-meal-type">Breakfast</span>
+        <span class="menu-item-name">Bircher Muesli Cup</span>
+        <span class="menu-item-desc">House made creamy bircher, yoghurt & fruit GF muesli, chia seeds, pepitas, organic dried apricots, guava nectar, vanilla yoghurt, mango, blueberries & almonds</span>
+      </div>
+      <div class="cafe-menu-card">
+        <span class="menu-meal-type">Lunch</span>
+        <span class="menu-item-name">Pulled Lamb Burger</span>
+        <span class="menu-item-desc">8-hour slow cooked lamb, garlic & onion gravy on brioche bun, served with side salad</span>
+      </div>
+      <div class="cafe-menu-card">
+        <span class="menu-meal-type">Lunch</span>
+        <span class="menu-item-name">Prawn & Mango Salad</span>
+        <span class="menu-item-desc">Wok tossed prawns, mango, iceberg, cucumber, cherry tomato, celery, microgreens, avocado & green goddess dressing</span>
+      </div>
+    </div>
+    <p style="font-size:0.68rem;color:rgba(245,239,228,0.35);margin-top:1rem;font-style:italic">Menu changes regularly — always fresh, always seasonal.</p>
+
+    <div class="spacer-xl"></div>
+    <a href="#contact" class="btn btn-light"><span>Find Us</span></a>
+  </div>
+  <div class="cafe-images">
+    <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/Screenshot_20251217-140709~2.jpg" alt="Bites & Brew @ Ubuntu" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/Screenshot_20251217-140709~2.jpg 800w" sizes="(max-width: 1024px) 100vw, 45vw">
+    <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/PXL_20251101_210939128.MP.jpg" alt="Bites & Brew coffee trailer" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/PXL_20251101_210939128.MP.jpg 1200w" sizes="(max-width: 1024px) 100vw, 45vw">
+  </div>
+</section>
+
+<!-- ART GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-intro">
+    <div>
+      <div class="section-label">Original Works</div>
+      <h2>Gallery<br><em>@ Ubuntu</em></h2>
+      <div class="spacer-md"></div>
+      <p class="body" style="max-width:32ch">Opening an art gallery has been a lifelong dream realised for Jody. With a diverse range of artworks including pyrography, fine art reproductions, charcoal drawings and photography — varied, vivid, alive.</p>
+      <div class="spacer-lg"></div>
+      <a href="#contact" class="btn btn-dark"><span>Visit Gallery</span></a>
+      <div class="spacer-md"></div>
+      <p style="font-size:0.72rem;color:var(--earth);letter-spacing:0.12em">Thu–Sun 10am–4pm · or by appointment</p>
+    </div>
+    <div class="gallery-hero">
+      <img id="gallery-hero-img" src="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/340054389_590198303045588_4718419071460363464_n.jpg" alt="Featured gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/340054389_590198303045588_4718419071460363464_n.jpg 1400w" sizes="(max-width: 1024px) 100vw, 45vw">
+    </div>
+    </div>
+  </div>
+  <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/482192118_640096245437702_8334047326988515249_n.jpg" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/482192118_640096245437702_8334047326988515249_n.jpg 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+      </div>
+      <div class="gallery-item">
+        <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/ubuntusign3.png" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/ubuntusign3.png 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+      </div>
+    <div class="gallery-item">
+      <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/PXL_20241124_235322324.jpg" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/PXL_20241124_235322324.jpg 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+    </div>
+    <div class="gallery-item">
+      <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/340054389_590198303045588_4718419071460363464_n.jpg" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/340054389_590198303045588_4718419071460363464_n.jpg 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+    </div>
+    <div class="gallery-item">
+      <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/indrah+all.jpg" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/indrah+all.jpg 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+    </div>
+    <div class="gallery-item">
+      <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/heartflowerboard.jpg" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/heartflowerboard.jpg 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+    </div>
+    <div class="gallery-item">
+      <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/gallery+VIC.jpg" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/gallery+VIC.jpg 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+    </div>
+    <div class="gallery-item">
+      <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/IMG20230211170350.jpg" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/IMG20230211170350.jpg 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+    </div>
+    <div class="gallery-item">
+      <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/352194762_827376552147324_7801749648175322112_n.jpg" alt="Gallery artwork" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/352194762_827376552147324_7801749648175322112_n.jpg 1200w" sizes="(max-width: 1024px) 100vw, 25vw">
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOPS -->
+<section class="workshops" id="workshops">
+  <div class="workshop-image" id="workshop-image-panel">
+    <img id="workshop-img"
+      src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/470628484_583703604390465_3694498969268652314_n.jpg"
+      alt="Workshop at Ubuntu" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/470628484_583703604390465_3694498969268652314_n.jpg 1400w" sizes="(max-width: 1024px) 100vw, 50vw">
+  </div>
+  <div class="workshop-content">
+    <div class="section-label">Create & Learn</div>
+    <h2>Workshops<br><em>@ Ubuntu</em></h2>
+    <p class="body" style="margin-top:1rem;max-width:48ch">Visual Arts · Crafts · Bread Making. Private classes available. Sip and Paint style gatherings, kids workshops, or I can personalise a workshop for you and your friends.</p>
+
+    <div class="workshop-cards">
+
+      <div class="workshop-highlight" id="card-art">
+        <h3>🎨 Art Workshops</h3>
+        <p>We offer a variety of workshops for all skill levels. Sip and Paint style gatherings, kids workshops, or I can personalise a workshop for you and your friends.</p>
+        <ul class="workshop-list" style="margin-top:0.9rem">
+          <li>Alcohol Inks — Beginner</li>
+          <li>Acrylic Painting — Beginner</li>
+          <li>How-to Techniques — Beginner & Intermediate</li>
+          <li>Pastels — Beginner</li>
+          <li>Clay — Air Dry Beginner</li>
+          <li>Crafting — Various</li>
+          <li style="grid-column:span 2;color:var(--earth)">& Much More!</li>
+        </ul>
+      </div>
+
+      <div class="workshop-highlight" id="card-sourdough">
+        <h3>☕ Sourdough Masterclass</h3>
+        <p>A 90-minute deep dive into the wonderful world of sourdough. Come away with your own ready-to-bake sourdough, an easy recipe, a sourdough starter, access to a private Facebook group for photos, tips & support — and a new love of artisan baking. We have a cuppa while we chat. Fabulous time!</p>
+        <p style="margin-top:0.8rem;font-size:0.78rem;color:var(--earth);font-weight:400">What to bring: a medium bowl (3L) and a 500ml clean jar.</p>
+      </div>
+
+    </div>
+
+    <div class="spacer-xl"></div>
+    <a href="/cdn-cgi/l/email-protection#a3c2d7d6c1d6cdd7d695949ae3c4cec2cacf8dc0ccce" class="btn btn-dark" aria-label="Book a Workshop via email"><span>Book a Workshop</span></a>
+  </div>
+</section>
+
+<!-- FARMSTORE -->
+<section class="farmstore" id="farmstore">
+  <div class="farmstore-inner">
+    <div class="farmstore-text">
+      <div class="section-label" style="color:var(--clay)">From the land</div>
+      <h2>Farmstore <em>@ Ubuntu</em></h2>
+      <p class="lead">Seasonal, handmade goods — grown on the property, made with intention, sold with love.</p>
+      <div class="farmstore-tags">
+        <span>🥬 Fresh Produce</span>
+        <span>🫙 Preserves &amp; Jams</span>
+        <span>🐓 Free Range Eggs</span>
+        <span>🌱 Aquaponics</span>
+        <span>☀️ Solar Powered</span>
+      </div>
+    </div>
+    <div class="farmstore-photos">
+      <div class="farmstore-photo farmstore-photo--tall">
+        <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/544837649_781603797953612_5228703094272418913_n.jpg" alt="Farmstore produce" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/544837649_781603797953612_5228703094272418913_n.jpg 1200w" sizes="(max-width: 1024px) 100vw, 50vw">
+      </div>
+      <div class="farmstore-photo">
+        <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/545860674_781603874620271_6107179947767179181_n.jpg" alt="Farmstore goods" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/545860674_781603874620271_6107179947767179181_n.jpg 1200w" sizes="(max-width: 1024px) 100vw, 50vw">
+      </div>
+      <div class="farmstore-photo">
+        <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/544919087_781603724620286_5159064474689003639_n.jpg" alt="Farmstore garden" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/544919087_781603724620286_5159064474689003639_n.jpg 1200w" sizes="(max-width: 1024px) 100vw, 50vw">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHYSICAL THERAPY -->
+<section class="therapy" id="therapy">
+  <div class="therapy-portrait">
+    <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/mkpic.jpg" alt="Mark - Physical Therapist" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/mkpic.jpg 1200w" sizes="(max-width: 1024px) 100vw, 40vw">
+  </div>
+  <div class="therapy-content">
+    <div class="section-label">Health & Wellness</div>
+    <h2>Physical Therapy<br><em>@ Ubuntu</em></h2>
+    <p class="therapy-subtitle">Key Solutions to Health · Mark Keyworth</p>
+    <p class="body">After 38 years as a practicing Osteopath, a career-changing injury shifted Mark's path — but not his passion. His commitment to rehabilitation and holistic health remains as strong as ever.</p>
+    <div class="spacer-sm"></div>
+    <p class="body">Although no longer practicing as an Osteopath, Mark continues to draw on his deep knowledge and the core principles of Osteopathy to help clients achieve balanced, whole-body wellness. With a focus on physical therapy and personalised health solutions, he is committed to guiding individuals towards optimal health and unlocking their full potential.</p>
+    <div class="therapy-booking">
+      <div class="therapy-booking-detail">
+        <strong>Tuesday Appointments</strong>
+        679 Coast Road, Baffle Creek
+      </div>
+      <div class="therapy-booking-detail">
+        <strong>Book Now</strong>
+        0436 015 849
+      </div>
+      <a href="/cdn-cgi/l/email-protection#24404b47464b4a41571611644349454d480a474b49" class="btn btn-light" style="white-space:nowrap" aria-label="Email Mark"><span>Email Mark</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- STORY / JODY & MARK -->
+<section class="story" id="about">
+  <div class="story-text">
+    <div class="section-label">The People Behind Ubuntu</div>
+    <h2>A little diamond<br>on the <em>Discovery Coast</em></h2>
+    <div class="spacer-lg"></div>
+    <p class="lead">Mark and Jody moved to the Discovery Coast, Baffle Creek in winter of 2021 — finding a little diamond with great potential for some new ventures.</p>
+    <div class="spacer-md"></div>
+    <p class="body">Nurturing a patch of neglected land back to health is the goal, sharing in the abundance it has the potential to produce. A state-of-the-art aquaponics system is ready to be reactivated when the season is right.</p>
+    <div class="spacer-sm"></div>
+    <p class="body">Wishing to share their passion for building strong community, living simply and as sustainably as possible — growing their own vegetables, powering the property with solar panels, raising chickens, and continually adding new experiences for visitors.</p>
+    <div class="spacer-sm"></div>
+    <p class="body">Opening an art gallery has been a lifelong dream realised for Jody. Mark has worked as an Osteopath for 38 years and, though retired after a career-changing injury, offers Physical Therapy and Health Consultancy from Ubuntu. And the newest chapter — Bites & Brew — brings artisan eats and small-batch coffee, cooked with love and served with heart.</p>
+    <div class="spacer-sm"></div>
+    <p class="body" style="font-style:italic;color:var(--earth)">We also cater for events up to 30 people!</p>
+    <div class="spacer-xl"></div>
+    <a href="#contact" class="btn btn-dark"><span>Come Visit Us</span></a>
+  </div>
+  <div class="story-images">
+    <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/mjindia.png" alt="Mark and Jody" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/mjindia.png 1000w" sizes="(max-width: 1024px) 100vw, 50vw">
+    <img src="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/ubuntusign3.png" alt="Ubuntu sign" loading="lazy" srcset="https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/ubuntusign3.png 800w" sizes="(max-width: 1024px) 100vw, 50vw">
+  </div>
+</section>
+
+<!-- NEWSLETTER STRIP -->
+<section class="newsletter-strip">
+  <div class="newsletter-inner">
+    <div class="newsletter-text">
+      <span class="section-label" style="margin-bottom:0.8rem">Notes from Baffle Creek</span>
+      <h2 style="color:var(--cream)">Stay in the <em>loop</em></h2>
+      <p class="body" style="color:rgba(245,239,228,0.6);max-width:44ch;margin-top:0.8rem">Seasonal menus, new artworks, upcoming workshops, farm updates — stories from life at Ubuntu, straight to your inbox.</p>
+    </div>
+    <div class="newsletter-action" style="background:white;border:1px solid #EEE;border-radius:12px;padding:1rem;max-width:520px;width:100%">
+      <form action="https://atubuntu.substack.com/api/v1/free?nojs=true" method="post" target="_blank" rel="noreferrer" style="display:grid;gap:0.75rem">
+        <input type="hidden" name="first_url" value="https://atubuntu.substack.com/">
+        <input type="hidden" name="first_referrer" value="">
+        <input type="hidden" name="current_url" value="https://atubuntu.substack.com/">
+        <input type="hidden" name="current_referrer" value="">
+        <input type="hidden" name="first_session_url" value="https://atubuntu.substack.com/">
+        <input type="hidden" name="first_session_referrer" value="">
+        <input type="hidden" name="referral_code" value="">
+        <input type="hidden" name="source" value="magaziney-home-page">
+        <input type="hidden" name="referring_pub_id" value="">
+        <input type="hidden" name="additional_referring_pub_ids" value="">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <img src="https://substackcdn.com/image/fetch/w_88,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0c863f05-e457-4047-b9b2-a889cf2421ee_960x960.png" alt="At Ubuntu" width="44" height="44" style="border-radius:8px;flex-shrink:0">
+          <div>
+            <div style="font-weight:700;color:var(--bark);font-size:1rem;line-height:1.3">At Ubuntu</div>
+            <div style="color:var(--charcoal);opacity:0.75;font-size:0.85rem;line-height:1.4">Seasonal stories about art, food, community and life at Ubuntu.</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:0.5rem;align-items:center">
+          <input type="email" name="email" required placeholder="Type your email..." style="width:100%;padding:0.8rem 0.9rem;border:1px solid #ddd;border-radius:8px;font-size:0.95rem;color:var(--bark)">
+          <button type="submit" class="btn btn-dark" style="padding:0.85rem 1.1rem;white-space:nowrap"><span>Subscribe</span></button>
+        </div>
+        <small style="color:rgba(42,33,24,0.55);font-size:0.78rem">Delivered via Substack. Opens in a new tab. If the form fails, <a href="https://atubuntu.substack.com/subscribe" target="_blank" rel="noreferrer" style="color:var(--bark)">open Substack directly</a>.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-brand">
+    <a href="#top" class="nav-logo">At Ubuntu<span>Baffle Creek · QLD</span></a>
+    <div class="spacer-md"></div>
+    <p>679 Coast Road, Baffle Creek, QLD</p>
+    <div class="spacer-xs"></div>
+    <p>A place of creativity, nourishment and community on the Discovery Coast.</p>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <ul class="contact-list">
+      <li><a href="tel:0499320054">0499 320 054</a></li>
+      <li><a href="mailto:atubuntu679@gmail.com">atubuntu679@gmail.com</a></li>
+      <li><a href="https://atubuntu.com">atubuntu.com</a></li>
+      <li style="margin-top:0.8rem;color:rgba(245,239,228,0.3);font-size:0.72rem;letter-spacing:0.1em">Physical Therapy bookings:</li>
+      <li><a href="tel:0436015849">0436 015 849 (Mark)</a></li>
+      <li><a href="mailto:docbones25@gmail.com">docbones25@gmail.com</a></li>
+    </ul>
+    <div style="margin-top:1.5rem">
+      <div class="social-links">
+        <a href="https://www.instagram.com/at_ubuntu" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/AtUbuntu" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/keysolutions2health" target="_blank" rel="noopener">PT Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61565126458985" target="_blank" rel="noopener">PT Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h4>Opening Hours</h4>
+    <div style="display:flex;flex-direction:column;gap:0.6rem">
+      <div class="contact-hours-item">
+        <span>Gallery</span>
+        <span>Thu–Sun 10am–4pm</span>
+      </div>
+      <div class="contact-hours-item">
+        <span>Bites & Brew</span>
+        <span>Thu–Sun (trailerside)</span>
+      </div>
+      <div class="contact-hours-item">
+        <span>Farmstore</span>
+        <span>During gallery hrs</span>
+      </div>
+      <div class="contact-hours-item">
+        <span>Physical Therapy</span>
+        <span>Tuesdays</span>
+      </div>
+      <div class="contact-hours-item">
+        <span>By Appointment</span>
+        <span>Always welcome</span>
+      </div>
+    </div>
+    <div class="spacer-lg"></div>
+    <p style="font-size:0.72rem;color:rgba(245,239,228,0.35);line-height:1.6">Events for up to 30 guests.<br>Workshop bookings via email.</p>
+  </div>
+</section>
+</main>
+<div class="footer-bar">
+  <span>© 2025 At Ubuntu · Baffle Creek, QLD</span>
+  <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.85rem;color:rgba(245,239,228,0.2)">"I am, because we are"</span>
+  <div class="social-links">
+    <a href="https://www.instagram.com/at_ubuntu" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/AtUbuntu" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/keysolutions2health" target="_blank" rel="noopener">PT Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61565126458985" target="_blank" rel="noopener">PT Facebook</a>
+    <a href="https://atubuntu.substack.com" target="_blank" rel="noopener">Newsletter</a>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const nav = document.getElementById('main-nav');
+  const navLinks = nav.querySelectorAll('.nav-links a');
+  const toggle = document.querySelector('.nav-toggle');
+
+  const lightSections = ['gallery', 'workshops', 'about'];
+  const darkSections  = ['cafe', 'farmstore', 'therapy', 'contact', 'newsletter-strip'];
+
+  function setNavState(mode) {
+    nav.classList.remove('scrolled', 'on-dark');
+    if (mode === 'light') nav.classList.add('scrolled');
+    if (mode === 'dark') { nav.classList.add('scrolled'); nav.classList.add('on-dark'); }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      if (id === 'top') return setNavState('hero');
+      if (lightSections.includes(id)) return setNavState('light');
+      if (darkSections.includes(id)) return setNavState('dark');
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('section[id]').forEach(sec => observer.observe(sec));
+  setNavState('hero');
+
+  toggle?.addEventListener('click', () => {
+    nav.classList.toggle('nav-open');
+    const expanded = nav.classList.contains('nav-open');
+    toggle.setAttribute('aria-expanded', expanded);
+  });
+
+  navLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      if (nav.classList.contains('nav-open')) nav.classList.remove('nav-open');
+    });
+  });
+
+  // ── WORKSHOP IMAGE SWAP ──
+  const workshopImg = document.getElementById('workshop-img');
+  const IMG_SOURDOUGH = 'https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/IMG20220913100616.jpg';
+  const IMG_ART = 'https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/470628484_583703604390465_3694498969268652314_n.jpg';
+  [IMG_SOURDOUGH, IMG_ART].forEach(src => { const i = new Image(); i.src = src; });
+
+  let workshopCurrent = workshopImg?.src || IMG_ART;
+
+  function swapWorkshopImg(src) {
+    if (!workshopImg) return;
+    if (workshopCurrent === src) return;
+    workshopCurrent = src;
+    workshopImg.classList.add('fading');
+    setTimeout(() => {
+      workshopImg.src = src;
+      workshopImg.srcset = `${src} 1400w`;
+      workshopImg.classList.remove('fading');
+    }, 180);
+  }
+
+  document.getElementById('card-art')?.addEventListener('pointerenter', () => swapWorkshopImg(IMG_ART));
+  document.getElementById('card-sourdough')?.addEventListener('pointerenter', () => swapWorkshopImg(IMG_SOURDOUGH));
+  document.querySelector('.workshop-cards')?.addEventListener('pointerleave', () => swapWorkshopImg(IMG_ART));
+
+  // ── GALLERY HERO ROTATION ──
+  const galleryHero = document.getElementById('gallery-hero-img');
+  const GALLERY_IMAGES = [
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/340054389_590198303045588_4718419071460363464_n.jpg',
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/482192118_640096245437702_8334047326988515249_n.jpg',
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/PXL_20241120_060439646.jpg',
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/85232c1f4d8ec99356d30992ad4a93669f35f121/images/PXL_20241124_235322324.jpg',
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/indrah+all.jpg',
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/heartflowerboard.jpg',
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/gallery+VIC.jpg',
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/IMG20230211170350.jpg',
+    'https://raw.githubusercontent.com/selli106/at-ubuntu/main/images/352194762_827376552147324_7801749648175322112_n.jpg'
+  ];
+
+  GALLERY_IMAGES.forEach(src => { const i = new Image(); i.src = src; });
+
+  if (galleryHero) {
+    let gIdx = 0;
+    const rotateHero = () => {
+      gIdx = (gIdx + 1) % GALLERY_IMAGES.length;
+      galleryHero.classList.add('fading');
+      setTimeout(() => {
+        const nextSrc = GALLERY_IMAGES[gIdx];
+        galleryHero.src = nextSrc;
+        galleryHero.srcset = `${nextSrc} 1400w`;
+        galleryHero.classList.remove('fading');
+      }, 220);
+    };
+    setInterval(rotateHero, 4500);
+  }
+
+  // Smooth scroll with guard
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+</script>
+</body>
+</html>
